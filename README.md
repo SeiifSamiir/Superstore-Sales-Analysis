@@ -14,8 +14,13 @@ This project explores the **Sample Superstore** dataset to understand sales perf
 ## 📂 Repository Structure
 ```text
 Superstore-Sales-Analysis/
-└── Dataset/
-    └── Sample - Superstore.csv
+├── Dataset/
+│   └── Sample - Superstore.csv
+├── SQL Queries/
+│   └── queries.sql.txt
+├── Excel/
+├── Images/
+└── README.md
 ```
 
 ## 📊 Dataset
@@ -56,7 +61,7 @@ The project uses the **Sample - Superstore.csv** dataset. It contains order-leve
 ## 🚀 Project Workflow
 1. **Data Collection** – Load the Sample Superstore dataset.
 2. **Data Understanding** – Review columns, data types, and data quality.
-3. **SQL Analysis** – Query the data to investigate discounts, profitability, yearly performance, seasonality, sub-categories, and customer activity.
+3. **SQL Analysis** – Query the data using the scripts saved in the `SQL Queries` folder to investigate discounts, profitability, yearly performance, seasonality, sub-categories, and customer activity.
 4. **Insights & Recommendations** – Interpret the results and identify practical business opportunities.
 5. **Visualization** – Planned next step: communicate the findings through charts and an interactive dashboard.
 
@@ -94,7 +99,8 @@ The analysis shows that the business achieved strong sales and profit growth bet
 ## 📁 How to Use
 1. Clone or download this repository.
 2. Open the CSV file in your preferred SQL or data analysis environment.
-3. Review the SQL analysis and use the dataset to reproduce or extend the findings.
+3. Open the scripts in the `SQL Queries` folder to review or reproduce the analysis.
+4. Use the dataset to extend the findings or perform additional analysis.
 
 ## 👤 Author
 **Seif Samiir**
