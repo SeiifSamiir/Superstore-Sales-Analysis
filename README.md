@@ -17,7 +17,7 @@ Superstore-Sales-Analysis/
 ├── Dataset/
 │   └── Sample - Superstore.csv
 ├── SQL Queries/
-│   └── queries.sql.txt
+│   └── queries.sql
 ├── Excel/
 ├── Images/
 └── README.md
