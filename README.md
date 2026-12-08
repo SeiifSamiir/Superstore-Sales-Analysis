@@ -1,110 +1,224 @@
-# Superstore Sales Analysis
+# 🛒 Superstore Sales Analysis
 
-## 📌 Project Overview
-This project explores the **Sample Superstore** dataset to understand sales performance, profitability, customer segments, product categories, and regional trends. The goal is to turn raw sales data into clear, useful business insights that can support better decisions.
-
-## 🎯 Project Objectives
-- Analyze overall sales and profit performance.
-- Compare performance across customer segments and regions.
-- Identify the most and least profitable product categories and sub-categories.
-- Explore order trends over time.
-- Examine the relationship between discounts, sales, and profit.
-- Highlight opportunities to improve business performance.
-
-## 📂 Repository Structure
-```text
-Superstore-Sales-Analysis/
-├── Dataset/
-│   └── Sample - Superstore.csv
-├── SQL Queries/
-│   └── queries.sql
-├── Excel/
-├── Images/
-└── README.md
-```
-
-## 📊 Dataset
-The project uses the **Sample - Superstore.csv** dataset. It contains order-level information about sales transactions, including order and shipping dates, customers, product details, geographic information, sales, quantity, discounts, and profit.
-
-### Main fields
-| Field | Description |
-|---|---|
-| Row ID | Unique row identifier |
-| Order ID | Order reference |
-| Order Date | Date the order was placed |
-| Ship Date | Date the order was shipped |
-| Ship Mode | Shipping method |
-| Customer ID / Customer Name | Customer identifiers and names |
-| Segment | Customer segment |
-| Country, City, State, Postal Code, Region | Geographic details |
-| Product ID / Product Name | Product identifiers and names |
-| Category / Sub-Category | Product classification |
-| Sales | Sales amount |
-| Quantity | Units ordered |
-| Discount | Discount applied |
-| Profit | Profit or loss from the order line |
-
-## 🔍 Analysis Questions
-1. What are the overall sales and profit results?
-2. Which regions and states generate the highest sales and profit?
-3. Which customer segments contribute most to performance?
-4. Which product categories and sub-categories are most and least profitable?
-5. How do sales and profit change over time?
-6. Do higher discounts correspond with lower or negative profit?
-7. Which products contribute most to sales and profitability?
-8. How does customer ordering activity vary, and which customers may be at risk of becoming inactive?
-
-## 🛠️ Tools & Technologies
-- **SQL** – Used to query, aggregate, and analyze the dataset and calculate the business findings documented below.
-- Additional tools for visualization and dashboard development will be added as those project stages are completed.
-
-## 🚀 Project Workflow
-1. **Data Collection** – Load the Sample Superstore dataset.
-2. **Data Understanding** – Review columns, data types, and data quality.
-3. **SQL Analysis** – Query the data using the scripts saved in the `SQL Queries` folder to investigate discounts, profitability, yearly performance, seasonality, sub-categories, and customer activity.
-4. **Insights & Recommendations** – Interpret the results and identify practical business opportunities.
-5. **Visualization** – Planned next step: communicate the findings through charts and an interactive dashboard.
-
-## 📈 Key Business Insights
-
-### 1. Impact of Discounts on Profitability
-- Order lines with discounts of **30% or higher** generate losses overall, with combined losses of approximately **$135,000**.
-- The impact varies by product sub-category. **Tables and Bookcases** are particularly affected, while **Binders** remain profitable.
-- **Recommendation:** Review discount policies and introduce category-specific discount limits to protect profit margins.
-
-### 2. Yearly Business Growth
-- Between **2014 and 2017**, sales increased by **51%**, while profit grew by **89%**.
-- Profit margin improved from **10.2% in 2014 to 12.7% in 2017**, after reaching a peak of **13.4% in 2016**.
-- **Recommendation:** Investigate the factors behind the strong profit growth and the slight margin decline after 2016.
-
-### 3. Monthly Sales Seasonality
-- Sales typically peak in **September, November, and December**, while **January and February** experience weaker performance.
-- **November 2017** recorded the highest monthly sales at approximately **$118,000**, while **February 2014** recorded the lowest at approximately **$4,500**.
-- **Recommendation:** Align inventory planning, staffing, and promotional campaigns with seasonal demand.
-
-### 4. Unprofitable Product Sub-Categories
-- Only **3 out of 17 sub-categories** generate losses, with combined losses of approximately **$22,400**.
-- **Tables** record the largest loss at approximately **$17,700**. Around **55% of Table order lines** receive discounts of 30% or higher.
-- **Supplies** also generates losses despite having no heavy discounts, suggesting that pricing, costs, or product mix may be contributing factors.
-- **Recommendation:** Reassess pricing, discount strategies, and costs for underperforming sub-categories.
-
-### 5. Customer Ordering Behavior
-- Approximately **75% of customers (598 out of 793)** placed five or more orders.
-- **100 customers (approximately 12.6%)** did not place an order during **2017**.
-- **Recommendation:** Develop targeted customer re-engagement campaigns and personalized win-back offers.
-
-## 💡 Overall Conclusion
-The analysis shows that the business achieved strong sales and profit growth between 2014 and 2017. However, excessive discounts, underperforming product sub-categories, seasonal fluctuations, and inactive customers present opportunities for improvement. Better discount management, targeted promotions, and customer retention strategies could help improve profitability and support sustainable growth.
-
-## 📁 How to Use
-1. Clone or download this repository.
-2. Open the CSV file in your preferred SQL or data analysis environment.
-3. Open the scripts in the `SQL Queries` folder to review or reproduce the analysis.
-4. Use the dataset to extend the findings or perform additional analysis.
-
-## 👤 Author
-**Seif Samiir**
+An end-to-end analysis of the **Sample Superstore** dataset using **SQL** for the analysis and **Excel** for the charts. The project looks at sales and profit trends, discounts, product profitability, seasonality and customer behaviour, and turns the results into business recommendations.
 
 ---
 
-*This repository is a data analysis project built for learning and demonstrating data analysis skills.*
+## 📌 At a Glance
+
+| Metric | Value |
+|---|---|
+| Order lines | 9,994 |
+| Unique orders | 5,009 |
+| Unique customers | 793 |
+| Period covered | Jan 2014 – Dec 2017 |
+| Total sales | ≈ $2.30M |
+| Total profit | ≈ $286.4K |
+
+---
+
+## 📊 Dashboard
+
+Five charts built in Excel from the SQL results. Each one is explained in [Key Findings](#-key-findings).
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <b>Sales & Profit by Year</b><br>
+      <img src="Images/Total%20Profit%20Per%20Year.png" alt="Sales and Profit by Year"><br>
+      <sub>Sales +51% and profit +89% from 2014 to 2017</sub>
+    </td>
+    <td align="center" width="50%">
+      <b>Monthly Sales 2014–2017</b><br>
+      <img src="Images/Monthly%20Sales%202014%20to%202017.png" alt="Monthly Sales 2014 to 2017"><br>
+      <sub>Peaks in Sep, Nov and Dec; lows in Jan and Feb</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <b>Total Profit by Discount Level</b><br>
+      <img src="Images/Discount_profit.png" alt="Total Profit by Discount Level"><br>
+      <sub>Discounts of 30% or more lose ≈ $135K</sub>
+    </td>
+    <td align="center" width="50%">
+      <b>Profit by Sub-Category</b><br>
+      <img src="Images/Profit%20By%20Sub%20Category.png" alt="Profit by Sub-Category"><br>
+      <sub>Tables, Bookcases and Supplies lose money</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <b>Customers by Number of Orders</b><br>
+      <img src="Images/Customers%20by%20number%20of%20orders.png" alt="Customers by Number of Orders" width="50%"><br>
+      <sub>75% of customers placed 5 or more orders</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 📂 Repository Structure
+
+```text
+Superstore-Sales-Analysis/
+├── Dataset/
+│   └── Sample - Superstore.csv                 # Raw data (one row per order line)
+├── SQL Queries/
+│   └── queries.sql                             # All analysis queries (Q0–Q18)
+├── Excel/                                      # Query results + charts
+│   ├── Sales_and_profit_by_year.xlsx
+│   ├── Monthly_Sales_From2014_to2017.xlsx
+│   ├── total_profit_by_discount_Level.xlsx
+│   ├── Profit_By_SubCategory.xlsx
+│   └── Customers_by_theNumber_OfOrders.xlsx
+├── Images/                                     # Dashboard charts (shown above)
+│   ├── Total Profit Per Year.png
+│   ├── Monthly Sales 2014 to 2017.png
+│   ├── Discount_profit.png
+│   ├── Profit By Sub Category.png
+│   └── Customers by number of orders.png
+└── README.md
+```
+
+---
+
+## 📊 Dataset
+
+**Sample - Superstore.csv** has one row per order line, with 21 columns:
+
+| Group | Fields |
+|---|---|
+| Order | Row ID, Order ID, Order Date, Ship Date, Ship Mode |
+| Customer | Customer ID, Customer Name, Segment |
+| Location | Country, City, State, Postal Code, Region |
+| Product | Product ID, Category, Sub-Category, Product Name |
+| Measures | Sales, Quantity, Discount, Profit |
+
+> **Note:** One order can have several lines, so the queries count orders with `COUNT(DISTINCT Order_ID)`. Dates are stored as text in `M/D/YYYY` format, so the year and month are taken out with `SUBSTR` / `INSTR`.
+
+---
+
+## 🛠️ Tools
+
+- **SQL (SQLite syntax):** data checks, aggregation, window functions (`RANK`, `LAG`), subqueries and conditional counts
+- **Microsoft Excel:** storing query results and building charts
+
+---
+
+## 🔍 Business Questions & Queries
+
+Every query is in [`SQL Queries/queries.sql`](SQL%20Queries/queries.sql).
+
+| # | Question |
+|---|---|
+| Q0 | How many lines, orders and customers does the data contain? |
+| Q1 | What are sales, profit and profit margin for each year? |
+| Q2 | Which 3 cities have the most orders? |
+| Q3 / Q18 | Which customers placed 5 or more orders, and what share of customers is that? |
+| Q4 | Which customers placed no orders in 2017? |
+| Q5 | What is the average order value each month? |
+| Q6 / Q14 | Which sub-categories lose money? |
+| Q7 | How many customers placed 1, 2, 3, … orders? |
+| Q8 | What share of order lines lose money in each category? |
+| Q9 | What is the best-selling product in each category? |
+| Q10 | What is the month-over-month sales growth? |
+| Q11 – Q13 | How do discounts affect profit, overall and by sub-category? |
+| Q15 | Why does Supplies lose money? |
+| Q16 / Q17 | Which months had the highest and lowest sales? |
+
+---
+
+## 📈 Key Findings
+
+### 1. Sales and profit grew strongly between 2014 and 2017
+
+![Sales and Profit by Year](Images/Total%20Profit%20Per%20Year.png)
+
+| Year | Sales | Profit | Margin |
+|---|---|---|---|
+| 2014 | $484,248 | $49,544 | 10.23% |
+| 2015 | $470,533 | $61,619 | 13.10% |
+| 2016 | $609,206 | $81,795 | 13.43% |
+| 2017 | $733,215 | $93,439 | 12.74% |
+
+- Sales grew **51%** and profit grew **89%** from 2014 to 2017.
+- Sales dipped slightly in 2015, but profit still rose, so the margin improved.
+- The margin peaked at **13.4% in 2016** and fell slightly to **12.7% in 2017**.
+
+### 2. Discounts of 30% or more always lose money
+
+![Total Profit by Discount Level](Images/Discount_profit.png)
+
+- Discounts of 0–20% are profitable. Every discount level of **30% and above** makes a loss.
+- The **1,393 order lines** with a discount of 30% or more lose about **$135,400** in total.
+- The heavy-discount losses are largest in **Binders (−$38.5K)**, **Tables (−$30.7K)** and **Machines (−$29.6K)**. Binders still end up profitable overall because their full-price sales are high.
+
+### 3. Three sub-categories lose money
+
+![Profit by Sub-Category](Images/Profit%20By%20Sub%20Category.png)
+
+- Only **3 of 17** sub-categories lose money, about **$22,400** in total: **Tables (−$17.7K)**, **Bookcases (−$3.5K)** and **Supplies (−$1.2K)**.
+- **55% of Table lines** (176 of 319) have a discount of 30% or more, which explains most of the loss.
+- **Supplies** has no heavy discounts. It makes a profit at full price (+$1.7K) but loses money on its 20%-discount lines (−$2.9K).
+- **Furniture** has the highest share of loss-making lines (**33.7%**), about twice that of Office Supplies (14.7%) and Technology (14.7%).
+- The most profitable sub-categories are **Copiers ($55.6K)**, **Phones ($44.5K)** and **Accessories ($41.9K)**.
+
+### 4. Sales follow a clear seasonal pattern
+
+![Monthly Sales 2014–2017](Images/Monthly%20Sales%202014%20to%202017.png)
+
+- Sales peak in **September, November and December**. **January and February** are the weakest months every year.
+- Best month: **November 2017 (≈ $118.4K)**. Worst month: **February 2014 (≈ $4.5K)**.
+- Each year's peak is higher than the last, which matches the yearly growth.
+
+### 5. Most customers come back
+
+![Customers by Number of Orders](Images/Customers%20by%20number%20of%20orders.png)
+
+- **598 of 793 customers (75.4%)** placed 5 or more orders. The most common count is 5 orders (134 customers).
+- Only **12 customers** ordered once.
+- **100 customers (12.6%)** placed no orders in 2017 and may be at risk of churning.
+
+### 6. Other results
+
+- **Top cities by orders:** New York City (450), Los Angeles (384), Philadelphia (265).
+- **Best-selling product per category:**
+  - Technology: Canon imageCLASS 2200 Advanced Copier ($61.6K)
+  - Office Supplies: Fellowes PB500 Electric Punch Binding Machine ($27.5K)
+  - Furniture: HON 5400 Series Task Chairs for Big and Tall ($21.9K)
+
+---
+
+## 💡 Recommendations
+
+1. **Cap discounts below 30%.** Set limits by sub-category, starting with Tables, Binders, Machines and Bookcases.
+2. **Review Tables and Bookcases.** Look at pricing, costs and discounting, or reduce promotions for them.
+3. **Fix Supplies discounting.** It is profitable at full price, so the 20% discount should be reduced or removed.
+4. **Plan for the seasons.** Build stock and staff up for September to December, and use promotions to lift sales in January and February.
+5. **Win back inactive customers.** Target the 100 customers with no 2017 orders with personalised offers.
+
+---
+
+## ✅ Conclusion
+
+Superstore grew sales by 51% and profit by 89% over four years, and most of its customers are repeat buyers. The biggest drain on profit is heavy discounting: discounts of 30% or more lose about $135K and account for most of the losses in Tables and Bookcases. Better discount rules, planning around the seasonal peaks and a campaign to win back inactive customers are the clearest ways to raise profit.
+
+---
+
+## ▶️ How to Reproduce
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/SeiifSamiir/Superstore-Sales-Analysis.git
+   ```
+2. Import `Dataset/Sample - Superstore.csv` into SQLite (for example with DB Browser for SQLite) as a table named **`data`**, with spaces and hyphens in column names replaced by underscores (for example `Order_ID`, `Sub_Category`).
+3. Run `SQL Queries/queries.sql`. Every query ends with a semicolon, so the whole file runs as one script.
+4. Open the workbooks in `Excel/` to see the query results and charts.
+
+---
+
+## 👤 Author
+
+**Seif Samiir**
+
+*A data analysis portfolio project built to practise SQL and data storytelling.*
