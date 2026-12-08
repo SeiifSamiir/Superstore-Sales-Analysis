@@ -160,7 +160,7 @@ Every query is in [`SQL Queries/queries.sql`](SQL%20Queries/queries.sql).
 - Only **3 of 17** sub-categories lose money, about **$22,400** in total: **Tables (−$17.7K)**, **Bookcases (−$3.5K)** and **Supplies (−$1.2K)**.
 - **55% of Table lines** (176 of 319) have a discount of 30% or more, which explains most of the loss.
 - **Supplies** has no heavy discounts. It makes a profit at full price (+$1.7K) but loses money on its 20%-discount lines (−$2.9K).
-- **Furniture** has the highest share of loss-making lines (**33.7%**), about twice that of Office Supplies (14.7%) and Technology (14.7%).
+- **Furniture** has the highest share of loss-making lines (**33.7%**), more than twice that of Office Supplies (14.7%) and Technology (14.7%).
 - The most profitable sub-categories are **Copiers ($55.6K)**, **Phones ($44.5K)** and **Accessories ($41.9K)**.
 
 ### 4. Sales follow a clear seasonal pattern
@@ -169,7 +169,7 @@ Every query is in [`SQL Queries/queries.sql`](SQL%20Queries/queries.sql).
 
 - Sales peak in **September, November and December**. **January and February** are the weakest months every year.
 - Best month: **November 2017 (≈ $118.4K)**. Worst month: **February 2014 (≈ $4.5K)**.
-- Each year's peak is higher than the last, which matches the yearly growth.
+- After a dip in 2015 (peak ≈ $76.0K, below 2014's ≈ $81.8K), the yearly peak rose to ≈ $97.0K in 2016 and ≈ $118.4K in 2017, in line with the yearly growth.
 
 ### 5. Most customers come back
 
@@ -184,7 +184,7 @@ Every query is in [`SQL Queries/queries.sql`](SQL%20Queries/queries.sql).
 - **Top cities by orders:** New York City (450), Los Angeles (384), Philadelphia (265).
 - **Best-selling product per category:**
   - Technology: Canon imageCLASS 2200 Advanced Copier ($61.6K)
-  - Office Supplies: Fellowes PB500 Electric Punch Binding Machine ($27.5K)
+  - Office Supplies: Fellowes PB500 Electric Punch Plastic Comb Binding Machine with Manual Bind ($27.5K)
   - Furniture: HON 5400 Series Task Chairs for Big and Tall ($21.9K)
 
 ---
@@ -211,7 +211,7 @@ Superstore grew sales by 51% and profit by 89% over four years, and most of its 
    ```bash
    git clone https://github.com/SeiifSamiir/Superstore-Sales-Analysis.git
    ```
-2. Import `Dataset/Sample - Superstore.csv` into SQLite (for example with DB Browser for SQLite) as a table named **`data`**, with spaces and hyphens in column names replaced by underscores (for example `Order_ID`, `Sub_Category`).
+2. Import `Dataset/Sample - Superstore.csv` into SQLite (for example with DB Browser for SQLite) as a table named **`data`**, with spaces and hyphens in column names replaced by underscores (for example `Order_ID`, `Sub_Category`). The file is **not UTF-8**, so choose the *Windows-1252 / Latin-1* encoding when importing, or some product names will fail or show broken characters.
 3. Run `SQL Queries/queries.sql`. Every query ends with a semicolon, so the whole file runs as one script.
 4. Open the workbooks in `Excel/` to see the query results and charts.
 
